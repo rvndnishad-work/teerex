@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   cartData: [],
@@ -6,7 +6,7 @@ const initialState = {
   totalPrice: 0,
 };
 const cartSlice = createSlice({
-  name: "cart",
+  name: 'cart',
   initialState,
   reducers: {
     add(state, action) {
@@ -14,22 +14,16 @@ const cartSlice = createSlice({
     },
 
     remove(state, action) {
-      state.cartData = state.cartData.filter(
-        (item) => item.id !== action.payload.id
-      );
+      state.cartData = state.cartData.filter((item) => item.id !== action.payload.id);
     },
 
     addQuantity(state, action) {
-      const itemIndex = state.cartData.findIndex(
-        (item) => item.id === action.payload.id
-      );
+      const itemIndex = state.cartData.findIndex((item) => item.id === action.payload.id);
       state.cartData[itemIndex].qty += 1;
     },
 
     subQuantity(state, action) {
-      const itemIndex = state.cartData.findIndex(
-        (item) => item.id === action.payload.id
-      );
+      const itemIndex = state.cartData.findIndex((item) => item.id === action.payload.id);
       state.cartData[itemIndex].qty -= 1;
     },
 
@@ -50,6 +44,5 @@ const cartSlice = createSlice({
     },
   },
 });
-export const { add, remove, addQuantity, subQuantity, getCartTotal } =
-  cartSlice.actions;
+export const { add, remove, addQuantity, subQuantity, getCartTotal } = cartSlice.actions;
 export default cartSlice.reducer;
