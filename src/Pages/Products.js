@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import ProductCard from "../Components/ProductCard";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,18 +11,17 @@ const Products = () => {
   const dispatch = useDispatch();
   const { filteredData } = useSelector((state) => state.filter);
 
-  const getProducts = async (URL) => {
-    try {
-      const response = await axios.get(URL);
-      dispatch(setOriginalData(response.data));
-    } catch (error) {
-      console.error("Error fetching products:", error);
-    }
-  };
-  
   useEffect(() => {
+    const getProducts = async (URL) => {
+        try {
+          const response = await axios.get(URL);
+          dispatch(setOriginalData(response.data));
+        } catch (error) {
+          console.error("Error fetching products:", error);
+        }
+      };
     getProducts(API);
-  }, []);
+  }, [dispatch]);
 
   return (
     <div className="my-8 px-4 sm:px-20">
